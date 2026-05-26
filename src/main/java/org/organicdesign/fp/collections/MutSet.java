@@ -11,38 +11,41 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-
 package org.organicdesign.fp.collections;
 
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
 /**
- Interface for mutable (hash) set builder.
+ * Interface for mutable (hash) set builder.
  */
 public interface MutSet<E> extends BaseSet<E> {
 
-    /** Returns an immutable version of this immutable set. */
+    /**
+     * Returns an immutable version of this immutable set.
+     */
     ImSet<E> immutable();
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @NotNull
     @Override
     MutSet<E> put(E val);
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Contract(mutates = "this")
-    default @NotNull MutSet<E> union(Iterable<? extends E> iter) {
-        if (iter != null) {
-            for (E item : iter) {
-                put(item);
-            }
-        }
-        return this;
+    @NotNull
+    default MutSet<E> union(Iterable<? extends E> iter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @NotNull
     @Override
     MutSet<E> without(E key);

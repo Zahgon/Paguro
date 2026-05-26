@@ -15,49 +15,63 @@ package org.organicdesign.fp.collections;
 
 import org.jetbrains.annotations.NotNull;
 
-/** An immutable sorted set interface */
+/**
+ * An immutable sorted set interface
+ */
 public interface ImSortedSet<E> extends BaseSet<E>, UnmodSortedSet<E> {
-    /** {@inheritDoc} */
-    @NotNull
-    @Override ImSortedSet<E> put(E e);
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @NotNull
-    @Override ImSortedSet<E> without(E key);
+    @Override
+    ImSortedSet<E> put(E e);
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
+    @NotNull
+    @Override
+    ImSortedSet<E> without(E key);
+
+    /**
+     * {@inheritDoc}
+     */
     @NotNull
     @SuppressWarnings("unchecked")
-    @Override default ImSortedSet<E> headSet(E toElement) {
-        return (ImSortedSet<E>) UnmodSortedSet.super.headSet(toElement);
+    @Override
+    default ImSortedSet<E> headSet(E toElement) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     Iterates over contents in a guaranteed order. {@inheritDoc}
+     *     Iterates over contents in a guaranteed order. {@inheritDoc}
      */
     @NotNull
-    @Override UnmodSortedIterator<E> iterator();
+    @Override
+    UnmodSortedIterator<E> iterator();
 
     /**
-     Return the elements in this set from the start element (inclusive) to the end element
-     (exclusive)
+     *     Return the elements in this set from the start element (inclusive) to the end element
+     *     (exclusive)
      */
     @NotNull
-    @Override ImSortedSet<E> subSet(E fromElement, E toElement);
+    @Override
+    ImSortedSet<E> subSet(E fromElement, E toElement);
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     // Note: there is no simple default implementation because subSet() is exclusive of the given
     // end element and there is no way to reliably find an element exactly larger than last().
     // Otherwise we could just return subSet(fromElement, last());
     @NotNull
-    @Override ImSortedSet<E> tailSet(E fromElement);
+    @Override
+    ImSortedSet<E> tailSet(E fromElement);
 
     @Override
-    default @NotNull ImSortedSet<E> union(@NotNull Iterable<? extends E> iter) {
-        ImSortedSet<E> ret = this;
-        for (E e : iter) {
-            if (!ret.contains(e)) { ret = ret.put(e); }
-        }
-        return ret;
+    @NotNull
+    default ImSortedSet<E> union(@NotNull Iterable<? extends E> iter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

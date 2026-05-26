@@ -15,46 +15,45 @@ package org.organicdesign.fp.collections;
 
 import java.util.Comparator;
 import java.util.SortedSet;
-
 import org.jetbrains.annotations.NotNull;
 
-/** An unmodifiable SortedSet. */
+/**
+ * An unmodifiable SortedSet.
+ */
 public interface UnmodSortedSet<E> extends UnmodSet<E>, SortedSet<E>, UnmodSortedCollection<E> {
-    /** {@inheritDoc} */
+
+    /**
+     * {@inheritDoc}
+     */
     @SuppressWarnings("unchecked")
-    @Override default @NotNull UnmodSortedSet<E> headSet(E toElement) {
-        // This is tricky because of the case where toElement > last()
-        Comparator<? super E> comparator = comparator();
-        if (comparator == null) {
-            // By the rules of the constructor type signature, we either need a comparator,
-            // or we need to accept only Comparable items into this collection, so this cast should
-            // always work.
-            Comparable<E> last = (Comparable<E>) last();
-            if (last.compareTo(toElement) < 0) {
-                return this;
-            }
-        } else if (comparator.compare(last(), toElement) < 0) {
-            return this;
-        }
-        // All other cases are trivial.
-        return subSet(first(), toElement);
+    @Override
+    @NotNull
+    default UnmodSortedSet<E> headSet(E toElement) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     Iterates over contents in a guaranteed order.
-     {@inheritDoc}
+     *     Iterates over contents in a guaranteed order.
+     *     {@inheritDoc}
      */
     @NotNull
     @Override
     UnmodSortedIterator<E> iterator();
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    @NotNull UnmodSortedSet<E> subSet(E fromElement, E toElement);
+    @NotNull
+    UnmodSortedSet<E> subSet(E fromElement, E toElement);
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     // Note: there is no simple default implementation because subSet() is exclusive of the given
     // end element and there is no way to reliably find an element exactly larger than last().
     // Otherwise we could just return subSet(fromElement, last());
-    @Override @NotNull UnmodSortedSet<E> tailSet(E fromElement);
+    @Override
+    @NotNull
+    UnmodSortedSet<E> tailSet(E fromElement);
 }

@@ -11,101 +11,111 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-
 package org.organicdesign.fp.tuple;
 
 import java.io.Serializable;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Objects;
-
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.organicdesign.fp.collections.UnmodMap;
-
 import static org.organicdesign.fp.FunctionUtils.stringify;
 
 /**
- Holds 2 items of potentially different types, and implements Map.Entry (and UnmodMap.UnEntry
- (there is no ImMap.ImEntry)).  Designed to let you easily create immutable subclasses (to give your
- data structures meaningful names) with correct equals(), hashCode(), and toString() methods.
+ * Holds 2 items of potentially different types, and implements Map.Entry (and UnmodMap.UnEntry
+ * (there is no ImMap.ImEntry)).  Designed to let you easily create immutable subclasses (to give your
+ * data structures meaningful names) with correct equals(), hashCode(), and toString() methods.
  */
-public class Tuple2<A,B> implements Entry<A,B>, UnmodMap.UnEntry<A,B>, Serializable {
+public class Tuple2<A, B> implements Entry<A, B>, UnmodMap.UnEntry<A, B>, Serializable {
 
     // For serializable.  Make sure to change whenever internal data format changes.
     private static final long serialVersionUID = 20160906065000L;
 
     // Fields are protected so that sub-classes can make accessor methods with meaningful names.
     protected final A _1;
+
     protected final B _2;
 
     /**
-     Constructor is protected (not public) for easy inheritance.  Josh Bloch's "Item 1" says public
-     static factory methods are better than constructors because they have names, they can return
-     an existing object instead of a new one, and they can return a sub-type.  Therefore, you
-     have more flexibility with a static factory as part of your public API then with a public
-     constructor.
+     *     Constructor is protected (not public) for easy inheritance.  Josh Bloch's "Item 1" says public
+     *     static factory methods are better than constructors because they have names, they can return
+     *     an existing object instead of a new one, and they can return a sub-type.  Therefore, you
+     *     have more flexibility with a static factory as part of your public API then with a public
+     *     constructor.
      */
     protected Tuple2(A a, B b) {
-        _1 = a; _2 = b;
+        _1 = a;
+        _2 = b;
     }
 
-    /** Public static factory method */
-    public static <A,B> @NotNull Tuple2<A,B> of(A a, B b) {
-        return new Tuple2<>(a, b);
+    /**
+     * Public static factory method
+     */
+    @NotNull
+    public static <A, B> Tuple2<A, B> of(A a, B b) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Map.Entry factory method */
-    public static <K,V> @NotNull Tuple2<K,V> of(Map.Entry<K,V> entry) {
-        // Protect against multiple-instantiation
-        if (entry instanceof Tuple2) {
-            return (Tuple2<K,V>) entry;
-        }
-        return new Tuple2<>(entry.getKey(), entry.getValue());
+    /**
+     * Map.Entry factory method
+     */
+    @NotNull
+    public static <K, V> Tuple2<K, V> of(Map.Entry<K, V> entry) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Returns the 1st field */
-    public A _1() { return _1; }
-    /** Returns the 2nd field */
-    public B _2() { return _2; }
+    /**
+     * Returns the 1st field
+     */
+    public A _1() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Returns the 2nd field
+     */
+    public B _2() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public String toString() {
-        return getClass().getSimpleName() + "(" +
-               stringify(_1) + "," +
-               stringify(_2) + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object other) {
-        // Cheapest operation first...
-        if (this == other) { return true; }
-        if (!(other instanceof Entry)) { return false; }
-        // Details...
-        @SuppressWarnings("rawtypes") final Entry that = (Entry) other;
-
-        return Objects.equals(_1, that.getKey()) &&
-               Objects.equals(_2, that.getValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        // This is specified in java.util.Map as part of the map contract.
-        return  (_1 == null ? 0 : _1.hashCode()) ^
-                (_2 == null ? 0 : _2.hashCode());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Inherited from Map.Entry
-    /** Returns the first field of the tuple.  To implement Map.Entry. */
+    /**
+     * Returns the first field of the tuple.  To implement Map.Entry.
+     */
     @Contract(pure = true)
-    @Override public A getKey() { return _1; }
+    @Override
+    public A getKey() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    /** Returns the second field of the tuple.  To implement Map.Entry. */
+    /**
+     * Returns the second field of the tuple.  To implement Map.Entry.
+     */
     @Override
     @Contract(pure = true)
-    public B getValue() { return _2; }
+    public B getValue() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    /** This method is required to implement Map.Entry, but calling it only issues an exception */
+    /**
+     * This method is required to implement Map.Entry, but calling it only issues an exception
+     */
     @SuppressWarnings("deprecation")
     @Override
     @Deprecated

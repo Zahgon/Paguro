@@ -17,31 +17,40 @@ import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/** An immutable set with no guarantees about its ordering */
+/**
+ * An immutable set with no guarantees about its ordering
+ */
 public interface ImSet<E> extends BaseSet<E> {
 
-    /** Returns a mutable version of this immutable set. */
-    @NotNull MutSet<E> mutable();
-
     /**
-     Adds an element, returning a modified version of the set (leaving the original set unchanged).
-     If the element already exists in this set, the new value overwrites the old one.  If the new
-     element is the same as an old element (based on the address of that item in memory, not an
-     equals test), the old set is returned unchanged.
-
-     @param e the element to add to this set
-     @return a new set with the element added (see note above about adding duplicate elements).
+     * Returns a mutable version of this immutable set.
      */
     @NotNull
-    @Override ImSet<E> put(E e);
+    MutSet<E> mutable();
+
+    /**
+     *     Adds an element, returning a modified version of the set (leaving the original set unchanged).
+     *     If the element already exists in this set, the new value overwrites the old one.  If the new
+     *     element is the same as an old element (based on the address of that item in memory, not an
+     *     equals test), the old set is returned unchanged.
+     *
+     *     @param e the element to add to this set
+     *     @return a new set with the element added (see note above about adding duplicate elements).
+     */
+    @NotNull
+    @Override
+    ImSet<E> put(E e);
 
     @Contract(pure = true)
-    default @NotNull ImSet<E> union(@Nullable Iterable<? extends E> iter) {
-        return iter == null ? this
-                            : mutable().union(iter).immutable();
+    @NotNull
+    default ImSet<E> union(@Nullable Iterable<? extends E> iter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @NotNull
-    @Override ImSet<E> without(E key);
+    @Override
+    ImSet<E> without(E key);
 }

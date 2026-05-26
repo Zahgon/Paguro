@@ -14,56 +14,75 @@
 package org.organicdesign.fp.collections;
 
 import java.util.Map;
-
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.organicdesign.fp.oneOf.Option;
 
 /**
- Adds copy-on-write, "fluent interface" methods to {@link UnmodMap}.
- Lowest common ancestor of {@link BaseUnsortedMap}, and {@link ImSortedMap}.
+ * Adds copy-on-write, "fluent interface" methods to {@link UnmodMap}.
+ * Lowest common ancestor of {@link BaseUnsortedMap}, and {@link ImSortedMap}.
  */
-public interface BaseMap<K,V> extends UnmodMap<K,V> {
-    /** Returns an option of the key/value pair associated with this key */
-    @NotNull Option<UnEntry<K,V>> entry(K key);
-
-    /** Returns a new map with the given key/value added */
-    @NotNull BaseMap<K,V> assoc(K key, V val);
-
-    /** Returns a new map with an immutable copy of the given entry added */
-    default @NotNull BaseMap<K,V> assoc(@NotNull Map.Entry<K,V> entry) {
-        return assoc(entry.getKey(), entry.getValue());
-    }
-
-    /** Returns a new map with the given key/value removed */
-    @NotNull BaseMap<K,V> without(K key);
+public interface BaseMap<K, V> extends UnmodMap<K, V> {
 
     /**
-     Returns a view of the mappings contained in this map.  The set should actually contain
-     UnmodMap.Entry items, but that return signature is illegal in Java, so you'll just have to
-     remember.
+     * Returns an option of the key/value pair associated with this key
      */
-    @Override @NotNull BaseSet<Entry<K,V>> entrySet();
-//        return map(e -> (Map.Entry<K,V>) e)
-//                .toImSet();
-//    }
-
-    /** Returns a view of the keys contained in this map. */
     @NotNull
-    @Override BaseSet<K> keySet();
+    Option<UnEntry<K, V>> entry(K key);
 
-    @SuppressWarnings("unchecked")
-    @Override default boolean containsKey(Object key) { return entry((K) key).isSome(); }
+    /**
+     * Returns a new map with the given key/value added
+     */
+    @NotNull
+    BaseMap<K, V> assoc(K key, V val);
+
+    /**
+     * Returns a new map with an immutable copy of the given entry added
+     */
+    @NotNull
+    default BaseMap<K, V> assoc(@NotNull Map.Entry<K, V> entry) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Returns a new map with the given key/value removed
+     */
+    @NotNull
+    BaseMap<K, V> without(K key);
+
+    /**
+     *     Returns a view of the mappings contained in this map.  The set should actually contain
+     *     UnmodMap.Entry items, but that return signature is illegal in Java, so you'll just have to
+     *     remember.
+     */
+    @Override
+    @NotNull
+    BaseSet<Entry<K, V>> entrySet();
+
+    //        return map(e -> (Map.Entry<K,V>) e)
+    //                .toImSet();
+    //    }
+    /**
+     * Returns a view of the keys contained in this map.
+     */
+    @NotNull
+    @Override
+    BaseSet<K> keySet();
 
     @SuppressWarnings("unchecked")
     @Override
-    default @Nullable V get(Object key) {
-        Option<UnEntry<K,V>> entry = entry((K) key);
-        return entry.isSome() ? entry.get().getValue() : null;
+    default boolean containsKey(Object key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @SuppressWarnings("unchecked")
+    @Override
+    @Nullable
+    default V get(Object key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default V getOrElse(K key, V notFound) {
-        Option<UnEntry<K,V>> entry = entry(key);
-        return entry.isSome() ? entry.get().getValue() : notFound;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,50 +19,64 @@ import org.jetbrains.annotations.Nullable;
 import org.organicdesign.fp.function.Fn0;
 import org.organicdesign.fp.oneOf.Option;
 
-/** Immutable copy-on-write list */
+/**
+ * Immutable copy-on-write list
+ */
 public interface ImList<E> extends BaseList<E> {
-// Inherited correctly - there is no ImIterator.
-// UnmodSortedIterator<E> iterator();
-// UnmodListIterator<E> listIterator(int index);
 
-// Inherited correctly and need to be implemented by the implementing class
-// int size() {
-// boolean equals(Object o) {
-// int hashCode() {
-// E get(int index) {
-
-    /** {@inheritDoc} */
+    // Inherited correctly - there is no ImIterator.
+    // UnmodSortedIterator<E> iterator();
+    // UnmodListIterator<E> listIterator(int index);
+    // Inherited correctly and need to be implemented by the implementing class
+    // int size() {
+    // boolean equals(Object o) {
+    // int hashCode() {
+    // E get(int index) {
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    @NotNull ImList<E> append(E e);
+    @NotNull
+    ImList<E> append(E e);
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Contract(pure = true)
-    default @NotNull ImList<E> appendSome(
-            @NotNull Fn0<? extends @NotNull Option<E>> supplier
-    ) {
-        return supplier.apply().match(
-                (it) -> append(it),
-                () -> this
-        );
+    @NotNull
+    default ImList<E> appendSome(@NotNull Fn0<? extends @NotNull Option<E>> supplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Contract(pure = true)
-    default @NotNull ImList<E> concat(@Nullable Iterable<? extends E> es) {
-        return mutable().concat(es).immutable();
+    @NotNull
+    default ImList<E> concat(@Nullable Iterable<? extends E> es) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Returns a mutable list (builder) */
-    @NotNull MutList<E> mutable();
+    /**
+     * Returns a mutable list (builder)
+     */
+    @NotNull
+    MutList<E> mutable();
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Contract(pure = true)
-    @NotNull ImList<E> replace(int idx, E e);
+    @NotNull
+    ImList<E> replace(int idx, E e);
 
-    /** {@inheritDoc} */
-    default @NotNull ImList<E> reverse() {
-        return mutable().reverse().immutable();
+    /**
+     * {@inheritDoc}
+     */
+    @NotNull
+    default ImList<E> reverse() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,2 +1,7 @@
 .idea/
 target/
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

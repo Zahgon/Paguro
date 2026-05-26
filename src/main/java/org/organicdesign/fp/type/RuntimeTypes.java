@@ -3,10 +3,8 @@ package org.organicdesign.fp.type;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.organicdesign.fp.collections.ImList;
-
 import java.util.HashMap;
 import java.util.Map;
-
 import static org.organicdesign.fp.FunctionUtils.stringify;
 import static org.organicdesign.fp.StaticImports.vec;
 
@@ -31,59 +29,54 @@ public final class RuntimeTypes {
 
     // This is a static (mutable) class.  Don't instantiate.
     @Deprecated
-    private RuntimeTypes() { throw new UnsupportedOperationException("No instantiation"); }
+    private RuntimeTypes() {
+        throw new UnsupportedOperationException("No instantiation");
+    }
 
     // Keep a single copy of combinations of generic parameters at runtime in a trie.
-    private static final @NotNull ListAndMap root = new ListAndMap(vec());
+    @NotNull
+    private static final ListAndMap root = new ListAndMap(vec());
 
     // This is NOT thread-safe - for testing only!
-//    static int size = 0;
-
+    //    static int size = 0;
     /**
      * Use this to register runtime type signatures
      * @param cs an array of types
      * @return An immutable vector of those types.  Given the same types, always returns the same vector.
      */
     @SuppressWarnings("rawtypes")
-    public static @NotNull ImList<Class> registerClasses(@NotNull Class @NotNull ... cs) {
-        // Walk the trie to find the ImList corresponding to this array.
-        ListAndMap node = root;
-        for (Class currClass : cs) {
-            node = node.next(currClass);
-        }
-        return node.list;
+    @NotNull
+    public static ImList<Class> registerClasses(@NotNull Class@NotNull ... cs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("rawtypes")
-    public static @NotNull String name(@Nullable Class c) { return (c == null) ? "null" : c.getSimpleName(); }
+    @NotNull
+    public static String name(@Nullable Class c) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @SuppressWarnings("rawtypes")
-    public static @NotNull String union2Str(
-            Object item,
-            @NotNull ImList<Class> types
-    ) {
-            StringBuilder sB = new StringBuilder();
-            sB.append(stringify(item)).append(":");
-            boolean isFirst = true;
-            for (Class c : types) {
-                if (isFirst) {
-                    isFirst = false;
-                } else {
-                    sB.append("|");
-                }
-                sB.append(RuntimeTypes.name(c));
-            }
-            return sB.toString();
+    @NotNull
+    public static String union2Str(Object item, @NotNull ImList<Class> types) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Thanks to martynas on StackOverflow for the HashMap-based trie implementation!
     // https://stackoverflow.com/a/27378976/1128668
     @SuppressWarnings("rawtypes")
     private static class ListAndMap {
-        public final @NotNull ImList<Class> list;
+
+        @NotNull
+        public final ImList<Class> list;
+
         // Mutable field is private.
-        private final @NotNull Map<Class, ListAndMap> map = new HashMap<>();
-        public ListAndMap(@NotNull ImList<Class> l) { list = l; }
+        @NotNull
+        private final Map<Class, ListAndMap> map = new HashMap<>();
+
+        public ListAndMap(@NotNull ImList<Class> l) {
+            list = l;
+        }
 
         // Synchronize on this node to inspect it or add children.
         // This avoids contention with other threads accessing any other nodes in this trie.
@@ -91,20 +84,7 @@ public final class RuntimeTypes {
         // That's why we access the HashMap in a tiny, synchronized method.
         // Everything from the start of the read to the end of the modification is therefore atomic.
         public synchronized ListAndMap next(@NotNull Class currClass) {
-            ListAndMap next = map.get(currClass);
-            if (next == null) {
-                // next is null when there is a new class in an existing sequence, or an entirely new sequence.
-                // Make the next node in this sequence and return it.
-                //
-                // Thread-safety:
-                // list.append() creates a threadsafe, lightweight, modified copy of the list.
-                // Still need to be synchronized between reading and writing the hashmap,
-                // but the old and new immutable lists can be shared freely across threads throughout.
-                next = new ListAndMap(list.append(currClass));
-                map.put(currClass, next);
-//                    size++;
-            }
-            return next;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -4,8 +4,11 @@ import org.jetbrains.annotations.NotNull;
 import org.organicdesign.fp.function.Fn0;
 import org.organicdesign.fp.function.Fn1;
 
-/** Represents the absence of a value */
+/**
+ * Represents the absence of a value
+ */
 public final class None<T> implements Option<T> {
+
     // For serializable.  Make sure to change whenever internal data format changes.
     private static final long serialVersionUID = 20170810211300L;
 
@@ -18,40 +21,80 @@ public final class None<T> implements Option<T> {
     @SuppressWarnings("rawtypes")
     static final Option NONE = new None();
 
-    /** Private constructor for singleton. */
-    private None() {}
-
-    /** {@inheritDoc} */
-    @Override public @NotNull T get() { throw new IllegalStateException("Called get on None"); }
-
-    /** {@inheritDoc} */
-    @Override public T getOrElse(T t) { return t; }
-
-    /** {@inheritDoc} */
-    @Override public boolean isSome() { return false; }
-
-    /** {@inheritDoc} */
-    @Override public <U> U match(
-            @NotNull Fn1<T,U> has,
-            @NotNull Fn0<U> hasNot
-    ) {
-        return hasNot.get();
+    /**
+     * Private constructor for singleton.
+     */
+    private None() {
     }
 
-    /** {@inheritDoc} */
-    @Override public <U> Option<U> then(Fn1<T,Option<U>> f) { return Option.none(); }
-
-    /** This final singleton class always returns zero (it represents None after all). */
-    @Override public int hashCode() { return 0; }
-
-    /** Asks if the other object is instanceof the final singleton class None */
-    @Override public boolean equals(Object other) {
-        return other instanceof org.organicdesign.fp.oneOf.None;
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    @NotNull
+    public T get() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Defend our singleton property in the face of deserialization. */
-    private @NotNull Object readResolve() { return NONE; }
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public T getOrElse(T t) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean isSome() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public <U> U match(@NotNull Fn1<T, U> has, @NotNull Fn0<U> hasNot) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public <U> Option<U> then(Fn1<T, Option<U>> f) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * This final singleton class always returns zero (it represents None after all).
+     */
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Asks if the other object is instanceof the final singleton class None
+     */
+    @Override
+    public boolean equals(Object other) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Defend our singleton property in the face of deserialization.
+     */
+    @NotNull
+    private Object readResolve() {
+        return NONE;
+    }
 
     @Override
-    public @NotNull String toString() { return "None"; }
+    @NotNull
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

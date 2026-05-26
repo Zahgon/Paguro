@@ -20,16 +20,18 @@ import org.organicdesign.fp.function.Fn1;
 import org.organicdesign.fp.oneOf.Option;
 
 /**
- Adds copy-on-write, "fluent interface" methods to {@link UnmodList}.
- Lowest common ancestor of {@link MutList} and {@link ImList}.
+ * Adds copy-on-write, "fluent interface" methods to {@link UnmodList}.
+ * Lowest common ancestor of {@link MutList} and {@link ImList}.
  */
 public interface BaseList<E> extends UnmodList<E> {
+
     /**
      * Returns a new BaseList with the additional item at the end.
      *
      * @param e the value to append
      */
-    @NotNull BaseList<E> append(E e);
+    @NotNull
+    BaseList<E> append(E e);
 
     /**
      * If supplier returns Some, return a new BaseList with the additional item at the end.
@@ -38,32 +40,28 @@ public interface BaseList<E> extends UnmodList<E> {
      * @param supplier return {@link org.organicdesign.fp.oneOf.Option.Some} to append,
      *                 {@link org.organicdesign.fp.oneOf.None} for a no-op.
      */
-    default @NotNull BaseList<E> appendSome(
-            @NotNull Fn0<? extends @NotNull Option<E>> supplier
-    ) {
-        return supplier.apply().match(
-                (it) -> append(it),
-                () -> this
-        );
+    @NotNull
+    default BaseList<E> appendSome(@NotNull Fn0<? extends @NotNull Option<E>> supplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     Efficiently adds items to the end of this ImList.
-
-     @param es the values to insert
-     @return a new ImList with the additional items at the end.
+     *     Efficiently adds items to the end of this ImList.
+     *
+     *     @param es the values to insert
+     *     @return a new ImList with the additional items at the end.
      */
     @Override
-    @NotNull BaseList<E> concat(@Nullable Iterable<? extends E> es);
+    @NotNull
+    BaseList<E> concat(@Nullable Iterable<? extends E> es);
 
     // I don't know if this is a good idea or not and I don't want to have to support it if not.
-//    /**
-//     * Returns the item at this index, but takes any Number as an argument.
-//     * @param n the zero-based index to get from the vector.
-//     * @return the value at that index.
-//     */
-//    default E get(Number n) { return get(n.intValue()); }
-
+    //    /**
+    //     * Returns the item at this index, but takes any Number as an argument.
+    //     * @param n the zero-based index to get from the vector.
+    //     * @return the value at that index.
+    //     */
+    //    default E get(Number n) { return get(n.intValue()); }
     /**
      * Returns the item at this index.
      * @param i the zero-based index to get from the vector.
@@ -71,28 +69,33 @@ public interface BaseList<E> extends UnmodList<E> {
      * @return the value at that index, or the notFound value.
      */
     default E get(int i, E notFound) {
-        if (i >= 0 && i < size())
-            return get(i);
-        return notFound;
-    }
-
-    /** {@inheritDoc} */
-    @NotNull
-    @Override default Option<E> head() {
-        return size() > 0 ? Option.some(get(0)) : Option.none();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     Replace the item at the given index.  Note: i.replace(i.size(), o) used to be equivalent to
-     i.concat(o), but it probably won't be for the RRB tree implementation, so this will change too.
+     * {@inheritDoc}
+     */
+    @NotNull
+    @Override
+    default Option<E> head() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-     @param idx the index where the value should be stored.
-     @param e the value to store
-     @return a new ImList with the replaced item
+    /**
+     *     Replace the item at the given index.  Note: i.replace(i.size(), o) used to be equivalent to
+     *     i.concat(o), but it probably won't be for the RRB tree implementation, so this will change too.
+     *
+     *     @param idx the index where the value should be stored.
+     *     @param e the value to store
+     *     @return a new ImList with the replaced item
      */
     // TODO: Don't make i.replace(i.size(), o) equivalent to i.concat(o)
-    @NotNull BaseList<E> replace(int idx, E e);
+    @NotNull
+    BaseList<E> replace(int idx, E e);
 
-    /** Returns a reversed copy of this list. */
-    @NotNull BaseList<E> reverse();
+    /**
+     * Returns a reversed copy of this list.
+     */
+    @NotNull
+    BaseList<E> reverse();
 }

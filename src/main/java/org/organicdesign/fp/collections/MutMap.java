@@ -11,46 +11,61 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-
 package org.organicdesign.fp.collections;
 
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
-
 import java.util.Map;
 
 /**
- Interface for mutable (hash) map builder.
+ * Interface for mutable (hash) map builder.
  */
-public interface MutMap<K,V> extends BaseUnsortedMap<K,V> {
-    /** {@inheritDoc} */
-    @Override
-    @Contract(mutates = "this")
-    @NotNull MutMap<K,V> assoc(K key, V val);
+public interface MutMap<K, V> extends BaseUnsortedMap<K, V> {
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Contract(mutates = "this")
-    default @NotNull MutMap<K,V> assoc(@NotNull Map.Entry<K,V> entry) {
-        return assoc(entry.getKey(), entry.getValue());
+    @NotNull
+    MutMap<K, V> assoc(K key, V val);
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    @Contract(mutates = "this")
+    @NotNull
+    default MutMap<K, V> assoc(@NotNull Map.Entry<K, V> entry) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    default @NotNull MutSet<Entry<K,V>> entrySet() {
-        return map(e -> (Map.Entry<K,V>) e).toMutSet();
+    @NotNull
+    default MutSet<Entry<K, V>> entrySet() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Returns a mutable view of the keys contained in this map. */
+    /**
+     * Returns a mutable view of the keys contained in this map.
+     */
     @Override
-    default @NotNull MutSet<K> keySet() {
-        return map(e -> ((Map.Entry<K,V>) e).getKey()).toMutSet();
+    @NotNull
+    default MutSet<K> keySet() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Returns an immutable version of this mutable map. */
-    @NotNull ImMap<K,V> immutable();
+    /**
+     * Returns an immutable version of this mutable map.
+     */
+    @NotNull
+    ImMap<K, V> immutable();
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Contract(mutates = "this")
-    @NotNull MutMap<K,V> without(K key);
+    @NotNull
+    MutMap<K, V> without(K key);
 }

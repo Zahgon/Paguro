@@ -15,15 +15,19 @@ package org.organicdesign.fp.function;
 
 import java.util.HashMap;
 import java.util.Map;
-
 import org.jetbrains.annotations.NotNull;
 import org.organicdesign.fp.oneOf.Option;
 import org.organicdesign.fp.tuple.Tuple3;
 
-/** A three-argument, exception-safe functional interface. */
+/**
+ * A three-argument, exception-safe functional interface.
+ */
 @FunctionalInterface
-public interface Fn3<A,B,C,R> {
-    /** Implement this one method and you don't have to worry about checked exceptions. */
+public interface Fn3<A, B, C, R> {
+
+    /**
+     * Implement this one method and you don't have to worry about checked exceptions.
+     */
     R applyEx(A a, B b, C c) throws Exception;
 
     /**
@@ -31,13 +35,7 @@ public interface Fn3<A,B,C,R> {
      * doesn't have to worry about checked exceptions either.
      */
     default R apply(A a, B b, C c) {
-        try {
-            return applyEx(a, b, c);
-        } catch (RuntimeException re) {
-            throw re;
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,19 +45,8 @@ public interface Fn3<A,B,C,R> {
      * for this to work correctly and quickly.  Also, make sure your domain is very small!  This function uses O(n^3)
      * memory.
      */
-    static <A,B,C,Z> @NotNull Fn3<A,B,C,Z> memoize(@NotNull Fn3<A,B,C,Z> f) {
-        return new Fn3<>() {
-            private final Map<Tuple3<A,B,C>,Option<Z>> map = new HashMap<>();
-            @Override
-            public synchronized Z applyEx(A a, B b, C c) throws Exception {
-                Tuple3<A,B,C> t3 = Tuple3.of(a, b, c);
-                Option<Z> val = map.get(t3);
-                if (val != null) { return val.get(); }
-                Z ret = f.applyEx(a, b, c);
-                map.put(t3, Option.some(ret));
-                return ret;
-            }
-        };
+    @NotNull
+    static <A, B, C, Z> Fn3<A, B, C, Z> memoize(@NotNull Fn3<A, B, C, Z> f) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

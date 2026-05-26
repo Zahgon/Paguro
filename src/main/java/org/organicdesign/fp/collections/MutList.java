@@ -18,17 +18,17 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.organicdesign.fp.function.Fn0;
 import org.organicdesign.fp.oneOf.Option;
-
 import java.util.Collection;
 
 /**
- A mutate-in-place interface using the same copy-on-write methods as {@link BaseList} and
- {@link ImList} so that you can treat mutable and immutable lists the same.
- You could think of this as a builder for an ImList, or just a stand-alone MutList
- that behaves similarly (extends {@link org.organicdesign.fp.xform.Transformable}).
- Being mutable, this is inherently NOT thread-safe.
+ * A mutate-in-place interface using the same copy-on-write methods as {@link BaseList} and
+ * {@link ImList} so that you can treat mutable and immutable lists the same.
+ * You could think of this as a builder for an ImList, or just a stand-alone MutList
+ * that behaves similarly (extends {@link org.organicdesign.fp.xform.Transformable}).
+ * Being mutable, this is inherently NOT thread-safe.
  */
 public interface MutList<E> extends BaseList<E> {
+
     /**
      * Adds the item to the end of this list (mutating it in place).
      *
@@ -36,8 +36,8 @@ public interface MutList<E> extends BaseList<E> {
      */
     @Override
     @Contract(mutates = "this")
-    @NotNull MutList<E> append(E e);
-
+    @NotNull
+    MutList<E> append(E e);
 
     /**
      * If supplier returns Some, append the additional item to the end of this MutList (modifying it in place).
@@ -48,13 +48,9 @@ public interface MutList<E> extends BaseList<E> {
      */
     @Override
     @Contract(mutates = "this")
-    default @NotNull MutList<E> appendSome(
-            @NotNull Fn0<? extends @NotNull Option<E>> supplier
-    ) {
-        return supplier.apply().match(
-                (it) -> append(it),
-                () -> this
-        );
+    @NotNull
+    default MutList<E> appendSome(@NotNull Fn0<? extends @NotNull Option<E>> supplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // TODO: Is this a good idea?  Kotlin does this...
@@ -71,8 +67,7 @@ public interface MutList<E> extends BaseList<E> {
     @Override
     @Contract(mutates = "this")
     default boolean add(E val) {
-        append(val);
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,39 +78,39 @@ public interface MutList<E> extends BaseList<E> {
     @Override
     @Contract(mutates = "this")
     default boolean addAll(@NotNull Collection<? extends E> c) {
-        concat(c);
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Returns an immutable version of this mutable list. */
+    /**
+     * Returns an immutable version of this mutable list.
+     */
     ImList<E> immutable();
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Contract(mutates = "this")
-    default @NotNull MutList<E> concat(@Nullable Iterable<? extends E> es) {
-        if (es != null) {
-            for (E e : es) {
-                this.append(e);
-            }
-        }
-        return this;
+    @NotNull
+    default MutList<E> concat(@Nullable Iterable<? extends E> es) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Contract(mutates = "this")
-    @NotNull MutList<E> replace(int idx, E e);
+    @NotNull
+    MutList<E> replace(int idx, E e);
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Contract(mutates = "this")
-    default @NotNull MutList<E> reverse() {
-        MutList<E> ret = PersistentVector.emptyMutable();
-        UnmodListIterator<E> iter = listIterator(size());
-        while (iter.hasPrevious()) {
-            ret.append(iter.previous());
-        }
-        return ret;
+    @NotNull
+    default MutList<E> reverse() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
